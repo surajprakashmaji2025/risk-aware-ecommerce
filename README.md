@@ -1,47 +1,166 @@
-Risk-Aware E-Commerce Recommendation Optimization
-Project 3 — Reinforcement Learning / AI Use Cases  
-Author: Gowtham Kumar Rajasekaran  
-Environment: Gymnasium Blackjack-v1 | Algorithm: Tabular Q-learning
-Overview
-This project studies when an automated decision engine should continue taking a risk or stop. The e-commerce interpretation is a controller that decides whether to show another recommendation or stop the recommendation sequence. It does not choose which product to recommend. The experiment is a simulation, not an experiment on real customers. A real store would require separate customer data, state and reward definitions, training, validation and safety rules.
-Results
-The executed notebook contains 100,000 training episodes and 20,000 independent evaluation episodes per policy. The frozen trained policy is compared with a random baseline.
-Metric	Random	Q-learning
-Average reward	-0.4004	-0.0756
-Win rate	27.975%	41.855%
-Loss rate	68.015%	49.415%
-Draw rate	4.010%	8.730%
-Bust rate	31.300%	21.505%
-Hit rate (% of actions)	50.3882%	49.8082%
-Average reward improved by 0.3248, win rate by 13.88 percentage points, and bust rate decreased by 9.795 percentage points (approximately 9.80). Hit frequency was almost unchanged, suggesting more selective risk-taking. These are simulation outcomes, not customer conversion or sales results. Both average rewards remain negative; improvement does not prove optimality.
-![Average reward learning curve](results/plots/learning_curve.png)
-![Win-rate learning curve](results/plots/win_rate.png)
-Repository contents
-Path	Contents
-notebooks/project3_q_learning.ipynb	Original executed notebook, with code, analysis, plots and saved outputs
-src/train.py	Standalone version of the same experiment
-requirements.txt	Python dependencies
-results/	Saved plots, displayed tables and conclusions
-docs/technical_report.md	Short technical report: formulation, methods, results, deployment, monitoring and ethics
-docs/system_architecture.png	Final architecture slide
-presentation/project3_final.pptx	Final approved 12-slide presentation
-How to run
-Google Colab
-Open `notebooks/project3_q_learning.ipynb` in Colab, use a CPU runtime and run all three code cells in order. The first code cell installs Gymnasium 1.2.3. No external dataset is needed. The notebook already includes saved results from the completed run.
-Local Python
-From the repository root, create a virtual environment and install dependencies:
+# Risk-Aware E-Commerce Recommendation Optimization
+
+**Project 3: Reinforcement Learning / AI Use Cases**
+
+**Author:** Gowtham Kumar Rajasekaran  
+**Environment:** Gymnasium Blackjack-v1  
+**Algorithm:** Tabular Q-learning
+
+## 1. Overview
+
+This project studies how an automated decision engine determines whether to continue taking a risk or stop.
+
+The e-commerce interpretation is a controller that decides whether to display another recommendation or stop the recommendation sequence. It does not decide which product to recommend.
+
+The experiment is simulation-based and does not involve real customers. Applying this approach to a real e-commerce platform would require separate customer data, clearly defined states and rewards, model training, validation, and appropriate safety rules.
+
+## 2. Results
+
+The executed notebook contains 100,000 training episodes and 20,000 independent evaluation episodes per policy.
+
+The frozen trained Q-learning policy is compared against a random baseline.
+
+| Metric | Random | Q-learning |
+|---|---:|---:|
+| Average reward | -0.4004 | -0.0756 |
+| Win rate | 27.975% | 41.855% |
+| Loss rate | 68.015% | 49.415% |
+| Draw rate | 4.010% | 8.730% |
+| Bust rate | 31.300% | 21.505% |
+| Hit rate (% of actions) | 50.3882% | 49.8082% |
+
+### Key Findings
+
+- Average reward improved by **0.3248**.
+- Win rate improved by **13.88 percentage points**.
+- Bust rate decreased by **9.795 percentage points** (approximately 9.80).
+- Hit frequency remained almost unchanged, suggesting more selective risk-taking.
+
+These results represent simulation outcomes, not actual customer conversion rates or sales performance.
+
+Both policies produced negative average rewards. Although Q-learning performed better than the random baseline, this improvement does not establish that the learned policy is optimal.
+
+## 3. Repository Contents
+
+| Path | Description |
+|---|---|
+| `notebooks/project3_q_learning.ipynb` | Original executed notebook containing code, analysis, plots, and saved outputs |
+| `src/train.py` | Standalone implementation of the same experiment |
+| `requirements.txt` | Python dependencies |
+| `results/` | Saved plots, displayed tables, and conclusions |
+| `docs/system_architecture.png` | Final system architecture slide |
+
+## 4. How to Run
+
+### Option A: Google Colab
+
+1. Open `notebooks/project3_q_learning.ipynb` in Google Colab.
+2. Select a CPU runtime.
+3. Run all three code cells in order.
+4. The first code cell installs Gymnasium 1.2.3.
+
+No external dataset is required.
+
+The notebook already contains saved results from the completed execution.
+
+### Option B: Local Python Environment
+
+From the repository root, create a virtual environment and install the dependencies.
+
+**Create the virtual environment:**
+
 ```bash
 python -m venv .venv
-# macOS/Linux
+```
+
+**Activate the environment:**
+
+macOS/Linux:
+
+```bash
 source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
+```
+
+Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**Install dependencies:**
+
+```bash
 python -m pip install -r requirements.txt
+```
+
+**Run the training script:**
+
+```bash
 python src/train.py
 ```
-The script uses the same training/evaluation code as the notebook, with terminal output instead of interactive notebook display. Outputs are written to `section6_outputs/`. Gymnasium is pinned to 1.2.3; exact versions of the other Colab libraries were not recorded. Results may vary with dependency versions or random-number implementations. The standalone script was syntax-checked, not independently rerun during packaging.
-Data and method
-The environment generates state, action outcome, next state and reward through interaction; there is no uploaded CSV dataset. Rewards are +1 (win), -1 (loss), and 0 (draw). The Q-table learns action values using epsilon-greedy exploration (1.0 to 0.05), alpha 0.1 and gamma 1.0. Training seed: 42. The final greedy policy uses epsilon 0 and is not updated during evaluation. See the technical report for the full system and limitations.
-Results provenance
-The saved plots and tables were extracted from the executed notebook, not generated from invented data. The 200 displayed policy entries were extracted from the approved presentation and checked against the notebook's reported Hit counts. The full Q-table and per-episode history are generated by rerunning the notebook or script; only the 12-row displayed Q-table preview is archived here. See results/README.md.
-Submission
-Submission deadline: 17 December 2026, 23:59 (Germany local time). Do not modify the repository after the deadline until evaluation is complete. The author above is the only confirmed name in the approved presentation; add any additional genuine team members and their actual contributions before submission if applicable.
+
+The standalone script uses the same training and evaluation logic as the notebook, with terminal output instead of interactive notebook displays.
+
+Generated outputs are written to:
+
+```text
+section6_outputs/
+```
+
+### Execution Notes
+
+- Gymnasium is pinned to version 1.2.3.
+- Exact versions of the other Colab libraries were not recorded.
+- Results may vary depending on dependency versions and random-number implementations.
+- The standalone script was syntax-checked but was not independently rerun during packaging.
+
+## 5. Data and Methodology
+
+The Gymnasium environment generates the state, action outcome, next state, and reward through interaction.
+
+No external CSV dataset was uploaded or used.
+
+### Reward Structure
+
+| Outcome | Reward |
+|---|---:|
+| Win | +1 |
+| Loss | -1 |
+| Draw | 0 |
+
+### Q-learning Configuration
+
+| Parameter | Value |
+|---|---|
+| Algorithm | Tabular Q-learning |
+| Exploration strategy | Epsilon-greedy |
+| Initial epsilon | 1.0 |
+| Final epsilon | 0.05 |
+| Learning rate (alpha) | 0.1 |
+| Discount factor (gamma) | 1.0 |
+| Training seed | 42 |
+| Training episodes | 100,000 |
+| Evaluation episodes | 20,000 per policy |
+| Evaluation epsilon | 0 |
+
+The Q-table learns action values through interaction with the environment using epsilon-greedy exploration.
+
+The final greedy policy uses epsilon = 0 during evaluation. Its parameters remain frozen, and no further learning takes place during evaluation.
+
+Refer to `docs/technical_report.md` for the complete system formulation, implementation details, and limitations.
+
+## 6. Results Provenance
+
+The saved plots and tables were extracted from the executed notebook and were not generated from invented data.
+
+The 200 displayed policy entries were extracted from the approved presentation and checked against the notebook's reported Hit counts.
+
+The complete Q-table and per-episode training history can be generated by rerunning the notebook or standalone script.
+
+Only the 12-row displayed Q-table preview is archived in the repository.
+
+For additional details, refer to:
+
+```text
+results/README.md
+```
