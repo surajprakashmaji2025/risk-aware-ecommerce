@@ -44,7 +44,6 @@ Both policies produced negative average rewards. Although Q-learning performed b
 
 | Path | Description |
 |---|---|
-| `notebooks/project3_q_learning.ipynb` | Original executed notebook containing code, analysis, plots, and saved outputs |
 | `src/train.py` | Standalone implementation of the same experiment |
 | `requirements.txt` | Python dependencies |
 | `results/` | Saved plots, displayed tables, and conclusions |
