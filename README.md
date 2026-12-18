@@ -1,6 +1,6 @@
 # Risk-Aware E-Commerce Recommendation Optimization
 
-**Project 3: Reinforcement Learning / AI Use Cases**
+**Reinforcement Learning / AI Use Cases**
 
 **Author:** Gowtham Kumar Rajasekaran  
 **Environment:** Gymnasium Blackjack-v1  
